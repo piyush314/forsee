@@ -57,7 +57,29 @@
 #fill5{height:100%;background:var(--teal)}
 #play5 label{font-size:14px}#play5 small{line-height:1.5}
 @media(max-width:550px){.boundary5 select,#play5 select{display:block;margin-top:6px}}
+html { scroll-padding-top: 3.5rem; }
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  padding: .55rem max(4%, (100% - 1180px) / 2);
+  background: var(--base);
+  border-bottom: 1px solid var(--rule);
+  font: 600 .85rem/1.5 system-ui, sans-serif;
+}
+.portfolio-nav a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.portfolio-nav span { color: var(--muted); }
+@media (max-width: 440px) { .portfolio-nav span { display: none; } }
 </style></head><body>
+  <nav class="portfolio-nav" aria-label="Research site">
+    <a href="https://piyushsao.org/projects/9_forsee/">← Piyush K. Sao / FORSEE project</a>
+    <span>FORSEE proof explorer</span>
+  </nav>
 <div class="wrap">
 <header class="topline"><div class="brand"><a href="./" style="display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none"><svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="FORSEE"><rect width="32" height="32" rx="6" fill="#13383e"/><path d="M10 6H6V26H10M22 6H26V26H22" fill="none" stroke="#f2f6ee" stroke-width="1.5"/><path fill="#88d9be" d="M10 10h5v5h-5zM17 17h5v5h-5z"/><path fill="#f0be78" d="M17 10h5v5h-5zM10 17h5v5h-5z"/></svg><span>FORSEE</span></a> <span class="muted">/</span> <span class="mono">Lean 4.19 · v5</span></div>
 <div class="actions"><a href="./">← Project overview</a><a href="https://github.com/piyush314/forsee" rel="noopener">GitHub ↗</a><button id="how">Verification &amp; setup</button><a class="button primary" id="notebook" download="MatrixLab.ipynb">SymPy notebook ↓</a></div></header>
