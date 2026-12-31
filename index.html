@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FORSEE — Formalized Matrix Arithmetic in Lean 4 · Piyush Sao</title>
+  <meta name="description" content="FORSEE formalizes 1,809 Lean 4 theorems across 146 modules for four papers on quantized matrix multiplication and floating-point reduction trees, with an interactive proof explorer and 35-cell SymPy notebook.">
+  <link rel="canonical" href="https://piyushsao.org/forsee/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Piyush Sao">
+  <meta property="og:title" content="FORSEE — Formalized Matrix Arithmetic in Lean 4 · Piyush Sao">
+  <meta property="og:description" content="FORSEE formalizes 1,809 Lean 4 theorems across 146 modules for four papers on quantized matrix multiplication and floating-point reduction trees, with an interactive proof explorer and 35-cell SymPy notebook.">
+  <meta property="og:url" content="https://piyushsao.org/forsee/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FORSEE — Formalized Matrix Arithmetic in Lean 4 · Piyush Sao">
+  <meta name="twitter:description" content="FORSEE formalizes 1,809 Lean 4 theorems across 146 modules for four papers on quantized matrix multiplication and floating-point reduction trees, with an interactive proof explorer and 35-cell SymPy notebook.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313383e'/%3E%3Cpath d='M10 6H6V26H10M22 6H26V26H22' fill='none' stroke='%23f2f6ee' stroke-width='1.5'/%3E%3Cpath fill='%2388d9be' d='M10 10h5v5h-5zM17 17h5v5h-5z'/%3E%3Cpath fill='%23f0be78' d='M17 10h5v5h-5zM10 17h5v5h-5z'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://piyushsao.org/forsee/#software",
+        "name": "FORSEE — Formalized Matrix Arithmetic in Lean 4",
+        "url": "https://piyushsao.org/forsee/",
+        "codeRepository": "https://github.com/piyush314/forsee",
+        "programmingLanguage": ["Lean 4", "Python"],
+        "runtimePlatform": "Lean 4.19.0 / Mathlib v4.19.0",
+        "version": "v5",
+        "description": "A Lean 4.19.0 and Mathlib v4.19.0 formalization of 1,809 theorems across 146 modules covering four papers on quantized matrix multiplication and floating-point reduction trees.",
+        "author": [
+          {"@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/"},
+          {"@type": "Person", "name": "Narasinga Miniskar"},
+          {"@type": "Person", "name": "Pedro Valero-Lara"},
+          {"@type": "Person", "name": "Keita Teranishi"},
+          {"@type": "Person", "name": "Sudip Seal"}
+        ],
+        "citation": [
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Contraction-Gauge Preconditioning for Quantized Matrix Multiplication",
+            "url": "https://arxiv.org/abs/2607.18745",
+            "datePublished": "2026-07"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products",
+            "url": "https://arxiv.org/abs/2609.05641",
+            "datePublished": "2026-09-04"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "A Second-Moment Theory for Floating-Point Reduction Trees",
+            "url": "https://arxiv.org/abs/2607.18758",
+            "datePublished": "2026-07"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Product-Aware Deterministic Rounding for Quantized Matrix Multiplication",
+            "url": "https://arxiv.org/abs/2609.31641",
+            "datePublished": "2026-09-11"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://piyushsao.org/forsee/",
+        "url": "https://piyushsao.org/forsee/",
+        "name": "FORSEE — Formalized Matrix Arithmetic in Lean 4",
+        "about": {"@id": "https://piyushsao.org/forsee/#software"},
+        "isPartOf": {"@type": "WebSite", "name": "Piyush Sao", "url": "https://piyushsao.org/"}
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --base: #fafaf6;
+      --ink: #172f35;
+      --text: #2b454b;
+      --muted: #52696e;
+      --rule: #d3dcd7;
+      --paper: #ffffff;
+      --teal: #006d61;
+      --teal-soft: #e4f2ec;
+      --warm: #a24d14;
+      --warm-soft: #fbf1e5;
+      --code: #102c34;
+      --mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--base);
+      color: var(--text);
+      font: 15.5px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a, button {
+      color: var(--teal);
+      cursor: pointer;
+      text-underline-offset: 3px;
+    }
+    button, input, select { font: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid #eeaa52;
+      outline-offset: 3px;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3 {
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    h1 {
+      font: normal clamp(33px, 4.1vw, 50px)/1.08 var(--serif);
+      letter-spacing: -0.032em;
+    }
+    h2 {
+      font: normal clamp(25px, 2.6vw, 35px)/1.15 var(--serif);
+      letter-spacing: -0.025em;
+    }
+    h3 { font-size: 19px; font-weight: 620; }
+    h4 { font-size: 15.5px; font-weight: 640; color: var(--ink); }
+    code, .mono, .eyebrow { font-family: var(--mono); }
+    code {
+      font-size: 0.88em;
+      background: #eef3f0;
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: 13px; }
+    .wrap { width: min(1170px, 92%); margin: 0 auto; }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      font-weight: 650;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .muted { color: var(--muted); }
+
+    /* Header */
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 16px;
+      border-bottom: 1px solid var(--rule);
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 670;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 560;
+    }
+    .navlinks a { text-decoration: none; color: var(--text); }
+    .navlinks a:hover { color: var(--teal); text-decoration: underline; }
+    .btn {
+      border: 1px solid #a8bbb5;
+      border-radius: 7px;
+      padding: 8px 14px;
+      color: var(--ink) !important;
+      background: var(--paper);
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none !important;
+      transition: border-color 0.14s, transform 0.14s, background 0.14s;
+    }
+    .btn:hover { border-color: var(--ink); background: #f3f7f5; }
+    .btn.primary {
+      background: var(--ink);
+      color: #ffffff !important;
+      border-color: var(--ink);
+    }
+    .btn.primary:hover { background: #0f2328; }
+    .btn.teal {
+      background: var(--teal);
+      color: #ffffff !important;
+      border-color: var(--teal);
+    }
+    .btn.teal:hover { background: #00574d; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 30px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero h1 { margin-top: 8px; }
+    .lead {
+      margin-top: 14px;
+      font-size: 16.5px;
+      line-height: 1.62;
+      color: var(--text);
+      max-width: 68ch;
+    }
+    .authors {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .audit-card {
+      background: var(--code);
+      color: #dcece9;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .audit-card .eyebrow { color: #88d9be; }
+    .audit-card h3 { color: #ffffff; margin-top: 5px; font-size: 17px; }
+    .audit-list {
+      list-style: none;
+      padding: 0;
+      margin: 13px 0 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .audit-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #22434c;
+    }
+    .audit-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .audit-list code {
+      background: #1a3c45;
+      color: #9be4cd;
+      font-size: 12px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+    }
+    .metric b {
+      display: block;
+      font: normal clamp(26px, 2.5vw, 34px)/1.08 var(--serif);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .sec-head p {
+      color: var(--muted);
+      max-width: 66ch;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    /* Paper cards */
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .pcard {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 11px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 620;
+      font-family: var(--mono);
+      background: var(--teal-soft);
+      color: #065948;
+    }
+    .pill.warn {
+      background: #f8dfda;
+      color: #822816;
+    }
+    .pill.neutral {
+      background: #e9eeec;
+      color: #3a5258;
+    }
+    .pcard h3 {
+      margin-top: 8px;
+      font: normal 21px/1.24 var(--serif);
+      letter-spacing: -0.02em;
+    }
+    .formula {
+      font: normal 15.5px/1.45 var(--serif);
+      color: var(--ink);
+      background: #f4f8f6;
+      border-left: 3px solid #6aa794;
+      padding: 9px 13px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0;
+    }
+    .pcard p { font-size: 14.3px; color: var(--text); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      font: 12px/1.35 var(--mono);
+      color: #075f56;
+      padding: 3px 7px;
+      border: 1px solid #cbded6;
+      background: #f0f7f3;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .chip:hover { background: #e0efe8; text-decoration: none; }
+    .pcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #e7ece9;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Coverage table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    table.cov {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.cov th, table.cov td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e5ece8;
+      text-align: right;
+    }
+    table.cov th:first-child, table.cov td:first-child { text-align: left; }
+    table.cov thead th {
+      background: #f3f7f4;
+      color: var(--ink);
+      font-weight: 640;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.cov tfoot th, table.cov tfoot td {
+      background: #f8faf8;
+      font-weight: 680;
+      color: var(--ink);
+      border-bottom: 0;
+    }
+
+    /* Findings */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .fcard {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 19px 21px;
+    }
+    .fcard.highlight {
+      background: var(--warm-soft);
+      border-color: #e6c9a7;
+    }
+    .fcard.highlight .eyebrow { color: var(--warm); }
+    .fcard h3 { margin: 5px 0 8px; font-size: 17.5px; }
+    .fcard p { font-size: 14.3px; }
+
+    /* Interactive Proof-Thread Explorer */
+    .thread-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .thread-tabs button {
+      border: 1px solid #bfd0ca;
+      background: var(--paper);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 580;
+    }
+    .thread-tabs button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .thread-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 11px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+    }
+    .thread-panel p { margin-top: 8px; font-size: 14.6px; }
+    .thread-meta {
+      background: #f4f8f6;
+      border: 1px solid #dae5e0;
+      border-radius: 8px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 13.5px;
+    }
+
+    /* Interactive Sandbox Labs */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .lab-box {
+      background: var(--code);
+      color: #dcece9;
+      border-radius: 11px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lab-box .eyebrow { color: #88d9be; }
+    .lab-box h3 { color: #ffffff; font-size: 18px; }
+    .lab-box label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      gap: 8px;
+    }
+    .lab-box input[type="range"] {
+      width: 100%;
+      accent-color: #7ddbc8;
+      cursor: pointer;
+    }
+    .lab-readout {
+      background: #163841;
+      border: 1px solid #28515c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-box small { color: #b9cccd; font-size: 12.8px; line-height: 1.5; }
+
+    /* Reproducibility & Code blocks */
+    .repro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .code-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      border: 1px solid #b6c8c1;
+      background: #f4f8f6;
+      color: var(--ink);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .copy-btn:hover { background: #e5efe9; }
+    pre.term {
+      margin: 0;
+      background: var(--code);
+      color: #e6f2f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font: 12.8px/1.6 var(--mono);
+    }
+    .code-panel p { font-size: 13.8px; color: var(--muted); margin-top: 10px; }
+
+    footer {
+      padding: 26px 0 48px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid, .papers-grid, .findings-grid, .thread-panel, .labs-grid, .repro-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .topline { padding: 14px 0; }
+      .navlinks { gap: 11px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topline">
+      <a class="brand" href="./">
+        <svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="FORSEE">
+          <rect width="32" height="32" rx="6" fill="#13383e"/>
+          <path d="M10 6H6V26H10M22 6H26V26H22" fill="none" stroke="#f2f6ee" stroke-width="1.5"/>
+          <path fill="#88d9be" d="M10 10h5v5h-5zM17 17h5v5h-5z"/>
+          <path fill="#f0be78" d="M17 10h5v5h-5zM10 17h5v5h-5z"/>
+        </svg>
+        <span>FORSEE</span>
+        <span class="muted">/</span>
+        <span class="mono" style="font-size:13px;font-weight:550;color:var(--muted)">Lean 4.19 · v5</span>
+      </a>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#papers">Papers</a>
+        <a href="#findings">Key findings</a>
+        <a href="#architecture">Modules</a>
+        <a href="#reproduce">Verify &amp; build</a>
+        <a href="https://piyushsao.org/">piyushsao.org</a>
+        <a class="btn teal" href="guide.html">Proof Explorer →</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Formalized Numerical Linear Algebra · Lean 4.19.0 + Mathlib v4.19.0</div>
+          <h1>FORSEE — Formalized Matrix Arithmetic in Lean 4</h1>
+          <p class="lead">
+            A machine-checked Lean 4 development spanning four manuscripts on low-precision matrix multiplication, gauge preconditioning, nuclear-norm quantization floors, floating-point reduction trees, and product-aware deterministic rounding.
+          </p>
+          <p class="authors">
+            Piyush Sao, Narasinga Miniskar, Pedro Valero-Lara, Keita Teranishi, and Sudip Seal · Oak Ridge National Laboratory
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="guide.html">Open Interactive Proof Explorer →</a>
+            <a class="btn" href="MatrixLab.ipynb" download="MatrixLab.ipynb">Download MatrixLab.ipynb ↓</a>
+            <a class="btn" href="https://github.com/piyush314/forsee" rel="noopener">GitHub Repository ↗</a>
+          </div>
+        </div>
+        <aside class="audit-card" aria-label="Kernel verification summary">
+          <div class="eyebrow">Kernel Axiom Audit</div>
+          <h3>Zero sorry · Standard Lean foundations only</h3>
+          <ul class="audit-list">
+            <li><span>Toolchain &amp; Mathlib</span><code>v4.19.0</code></li>
+            <li><span>Allowed axioms</span><code>propext, Classical.choice, Quot.sound</code></li>
+            <li><span>Banned escapes</span><code>sorry, admit, axiom, native_decide</code></li>
+            <li><span>Proved guide entries</span><code>81 proved · 0 partial · 0 gaps</code></li>
+            <li><span>Formal counterexamples</span><code>1 (Trees Prop. 4.4 at weight 0)</code></li>
+            <li><span>Executable harnesses</span><code>10 *Demo.lean + 35 SymPy cells</code></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="metrics" aria-label="Formalization statistics">
+        <div class="metric"><b>1,809</b><span>Lean theorems &amp; lemmas</span></div>
+        <div class="metric"><b>2,891</b><span>Mapped declarations</span></div>
+        <div class="metric"><b>146</b><span>Lean 4 modules</span></div>
+        <div class="metric"><b>95</b><span>Paper-to-Lean entries</span></div>
+        <div class="metric"><b>127</b><span>Indexed PDF equations</span></div>
+        <div class="metric"><b>35</b><span>Executed SymPy cells</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="papers">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Four Formalized Manuscripts</div>
+          <h2>Paper-by-paper Lean coverage</h2>
+          <p>Each card opens the interactive proof explorer directly at that manuscript’s claims, numbered equations, embedded PDF pages, and Lean 4 source declarations.</p>
+        </div>
+      </div>
+
+      <div class="papers-grid">
+        <article class="pcard">
+          <div>
+            <div class="pcard-top">
+              <span class="eyebrow">Paper 01 · 55 PDF pages</span>
+              <span class="pill">452 theorems · 48 modules</span>
+            </div>
+            <h3>Product-Preserving Preconditioning for Two-Sided Quantized Matrix Multiplication</h3>
+            <div class="formula">E‖ΔC‖²<sub>F</sub> = ∑<sub>i,j,k</sub> (v<sup>A</sup><sub>ik</sub> B²<sub>kj</sub> + v<sup>B</sup><sub>kj</sub> A²<sub>ik</sub> + v<sup>A</sup><sub>ik</sub> v<sup>B</sup><sub>kj</sub>)</div>
+            <p>
+              Formalizes two-sided dot-product quantization moments, saturated dither laws, water-filling bit splits, Hanson–Wright sub-Gaussian matrix concentration (<code>C<sub>κ</sub> = 1024(κ+1)⁴</code>), rational structured dictionary generation in Lean, and input-tuned rational Jacobi diagonalization.
+            </p>
+            <div class="chips">
+              <a class="chip" href="guide.html#preconditioning">dot_error</a>
+              <a class="chip" href="guide.html#preconditioning">bounded_dither_law</a>
+              <a class="chip" href="guide.html#preconditioning">water_filling</a>
+              <a class="chip" href="guide.html#preconditioning">theorem_B1</a>
+              <a class="chip" href="guide.html#preconditioning">solve_tolerance_spec</a>
+              <a class="chip" href="guide.html#preconditioning">tuned_planner</a>
+            </div>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn" href="guide.html#preconditioning">Explore 34 claims &amp; 51 equations →</a>
+            <a href="https://arxiv.org/abs/2607.18745" rel="noopener">arXiv:2607.18745 ↗</a>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <div>
+            <div class="pcard-top">
+              <span class="eyebrow">Paper 02 · 18 PDF pages</span>
+              <span class="pill">121 theorems · 3 modules</span>
+            </div>
+            <h3>A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products</h3>
+            <div class="formula">E<sub>lead</sub> ≥ (c<sub>A</sub> + c<sub>B</sub>) ‖AB‖²<sub>∗</sub> / K</div>
+            <p>
+              Proves the representation-independent nuclear-norm quantization floor via thin SVD witnesses and trace Cauchy–Schwarz, constructs invertible gauge paths for singular factors, and establishes optimality of balanced diagonal scales paired with flat Hadamard or DCT-II rotations.
+            </p>
+            <div class="chips">
+              <a class="chip" href="guide.html#nuclear">svd_energy_bound</a>
+              <a class="chip" href="guide.html#nuclear">nuclear_floors</a>
+              <a class="chip" href="guide.html#nuclear">balance_infimum</a>
+              <a class="chip" href="guide.html#nuclear">hadamard_glb</a>
+            </div>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn" href="guide.html#nuclear">Explore 20 claims &amp; 31 equations →</a>
+            <a href="https://arxiv.org/abs/2609.05641" rel="noopener">arXiv:2609.05641 ↗</a>
+            <a href="https://piyushsao.org/gauge-floors/">Gauge Floors site ↗</a>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <div>
+            <div class="pcard-top">
+              <span class="eyebrow">Paper 03 · 22 PDF pages</span>
+              <div>
+                <span class="pill">93 theorems · 2 modules</span>
+                <span class="pill warn">1 counterexample</span>
+              </div>
+            </div>
+            <h3>A Second-Moment Theory for Floating-Point Reduction Trees</h3>
+            <div class="formula">K<sub>T</sub> = D<sup>⊤</sup>D &emsp;·&emsp; E ∑<sub>v</sub> q²<sub>v</sub> = τ² Λ₁ + μ² Λ₂</div>
+            <p>
+              Formalizes ancestor-overlap tree kernels, the exact separation into leaf-depth sum <code>Λ₁</code> and squared-subtree sum <code>Λ₂</code>, conditional GEMM error recurrences, blocked-exponent regimes, Huffman optimality with zero weights, and a counterexample qualifying Proposition 4.4.
+            </p>
+            <div class="chips">
+              <a class="chip" href="guide.html#trees">kernel_cost</a>
+              <a class="chip" href="guide.html#trees">conditional_gemm</a>
+              <a class="chip" href="guide.html#trees">blocked_exponents</a>
+              <a class="chip" href="guide.html#trees">huffman_entropy</a>
+              <a class="chip" href="guide.html#trees">zero_weight_obstruction</a>
+            </div>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn" href="guide.html#trees">Explore 16 claims &amp; 20 equations →</a>
+            <a href="https://arxiv.org/abs/2607.18758" rel="noopener">arXiv:2607.18758 ↗</a>
+          </div>
+        </article>
+
+        <article class="pcard">
+          <div>
+            <div class="pcard-top">
+              <span class="eyebrow">Paper 04 · 30 PDF pages</span>
+              <span class="pill">1,143 theorems · 93 modules</span>
+            </div>
+            <h3>Product-Aware Deterministic Rounding for Quantized Matrix Multiplication</h3>
+            <div class="formula">ℒ(χ) ≤ OPT<sub>dyn</sub> + r R² / 4 &emsp;·&emsp; OPT + ε ‖V‖²<sub>F</sub> / 12 + η</div>
+            <p>
+              Covers null-space rank reduction, constructive signed discrepancy walks (variance proxy 40), rational ellipsoid solvers, heavy-row enumeration, exact Boolean gate bills across 24 verified scalar networks, Cook–Levin reductions from binary tape machines to 3-SAT, PARTITION, and MAX-CUT, and certificate-verifier equivalence.
+            </p>
+            <div class="chips">
+              <a class="chip" href="guide.html#discrepancy">reduce</a>
+              <a class="chip" href="guide.html#discrepancy">boxSolve_spec</a>
+              <a class="chip" href="guide.html#discrepancy">run_three_gates</a>
+              <a class="chip" href="guide.html#discrepancy">run_heavy_gates</a>
+              <a class="chip" href="guide.html#discrepancy">machine_iff_stream</a>
+              <a class="chip" href="guide.html#discrepancy">unrestricted_equivalence_false</a>
+            </div>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn" href="guide.html#discrepancy">Explore 25 claims &amp; 25 equations →</a>
+            <a href="https://arxiv.org/abs/2609.31641" rel="noopener">arXiv:2609.31641 ↗</a>
+            <a href="https://piyushsao.org/gauge-floors/">Gauge Floors site ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cov" aria-label="Formalization coverage summary across manuscripts">
+          <thead>
+            <tr>
+              <th>Manuscript</th>
+              <th>Modules</th>
+              <th>Lean theorems</th>
+              <th>Proved</th>
+              <th>Partial</th>
+              <th>Gap</th>
+              <th>Definition</th>
+              <th>Author question</th>
+              <th>Counterexample</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="guide.html#preconditioning">Product-preserving preconditioning</a></td>
+              <td>48</td><td>452</td><td>33</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td>
+            </tr>
+            <tr>
+              <td><a href="guide.html#nuclear">Nuclear-norm lower bound</a></td>
+              <td>3</td><td>121</td><td>15</td><td>0</td><td>0</td><td>1</td><td>4</td><td>0</td>
+            </tr>
+            <tr>
+              <td><a href="guide.html#trees">Floating-point reduction trees</a></td>
+              <td>2</td><td>93</td><td>13</td><td>0</td><td>0</td><td>2</td><td>0</td><td>1</td>
+            </tr>
+            <tr>
+              <td><a href="guide.html#discrepancy">Product-aware deterministic rounding</a></td>
+              <td>93</td><td>1,143</td><td>20</td><td>0</td><td>0</td><td>2</td><td>3</td><td>0</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th>
+              <td>146</td><td>1,809</td><td>81</td><td>0</td><td>0</td><td>6</td><td>7</td><td>1</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="findings">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">What Formalization Surfaced</div>
+          <h2>Sharp boundaries and machine-checked qualifications</h2>
+          <p>Mechanizing every quantifier in Lean 4 pinpointed exact domain hypotheses, complexity model boundaries, and precision requirements.</p>
+        </div>
+      </div>
+
+      <div class="findings-grid">
+        <article class="fcard highlight">
+          <div class="eyebrow">Counterexample · Reduction Trees Prop. 4.4</div>
+          <h3>Zero-variance leaves break strict Huffman entropy</h3>
+          <p>
+            If a zero-variance leaf must be retained for weights <code>(1, 0)</code>, every full two-leaf binary tree places both leaves at depth <code>1</code>, giving weighted cost <code>1</code> and zero entropy—where the unqualified strict upper bound requires <code>1 &lt; 1</code> (<code>Atlas.Trees.zero_weight_obstruction</code>). <code>Code.huffman_entropy</code> proves optimality allowing zero weights and establishes the strict upper bound under strictly positive weights.
+          </p>
+        </article>
+
+        <article class="fcard">
+          <div class="eyebrow">Computability · MachineNP vs. Prefix-Free Wire</div>
+          <h3>Two-list verifiers match tape machines; arbitrary encodings do not</h3>
+          <p>
+            <code>machine_iff_stream</code> proves <code>MachineNP L ↔ StreamNP L</code> on binary strings, and <code>wire_iff</code> extends equivalence to typed inputs with <code>Fast</code> encoders. Quantifying over all prefix-free <code>Wire</code> encodings fails even on valid codes: <code>WireDiagonal</code> constructs an uncomputable field boundary that typed projection decides in polynomial time while no binary machine agrees on all valid probes (<code>unrestricted_equivalence_false</code>).
+          </p>
+        </article>
+
+        <article class="fcard">
+          <div class="eyebrow">Spectral Convergence · Rational Jacobi</div>
+          <h3>Fixed angle precision stalls; input-derived budgets converge</h3>
+          <p>
+            For any fixed rational angle precision <code>b</code>, <code>JacobiStagnation</code> exhibits a <code>2 × 2</code> symmetric matrix with diagonal <code>2</code> and <code>2 + 32(2<sup>b+1</sup>)²</code> and off-diagonal <code>2</code> whose squared residual stays <code>8</code> for every plane count. <code>JacobiSolve.solveTolerance</code> computes bit-length budgets <code>(b, F)</code> from <code>(M, ε)</code> and certifies residual and ordered eigenvalue errors at most <code>ε</code>, plus eigenspace projector convergence across repeated eigenvalues.
+          </p>
+        </article>
+
+        <article class="fcard">
+          <div class="eyebrow">Bit Complexity · 24 Verified Scalar Networks</div>
+          <h3>End-to-end Boolean gate counts from solver execution</h3>
+          <p>
+            <code>BitCostScalar</code> verifies outputs and exact gate counts (charging 1 gate per AND, OR, XOR, NOT) for 24 natural, integer, Euclidean, root, and canonical rational opcodes. <code>ExecEndToEnd</code> instruments <code>runThree</code> and <code>runHeavy</code> directly—proving polynomial gate bounds from input bit payload alone without external intermediate-width promises (<code>153,841</code> gates across <code>53</code> scalar calls on the 1-row <code>ExecutionDemo</code> benchmark).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="architecture">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Architecture Across 146 Modules</div>
+          <h2>Explore proof subsystems and certified calculators</h2>
+          <p>Select any of the eight Lean 4 subsystems to inspect its modules, primary theorems, and executable <code>#eval</code> demonstrations.</p>
+        </div>
+      </div>
+
+      <div class="thread-tabs" id="threadTabs" role="tablist" aria-label="Proof subsystems"></div>
+      <div class="thread-panel" id="threadPanel" aria-live="polite"></div>
+
+      <div class="labs-grid">
+        <div class="lab-box">
+          <div class="eyebrow">Interactive Formula · BitCostScalar.lean</div>
+          <h3>Verified scalar Boolean gate counts</h3>
+          <label for="widthRange">
+            <span>Operand magnitude width <code>w</code></span>
+            <strong class="mono"><span id="wVal">16</span> bits</strong>
+          </label>
+          <input id="widthRange" type="range" min="1" max="128" value="16" step="1">
+          <div class="lab-readout" id="gateReadout" aria-live="polite"></div>
+          <small>Exact gate counts verified in <code>Atlas.BitCostScalar</code> (1 gate per AND, OR, XOR, NOT; routing and constants free). The cubic envelope bounds every one of the 24 scalar and rational opcodes.</small>
+        </div>
+
+        <div class="lab-box">
+          <div class="eyebrow">Interactive Formula · JacobiBudget.lean</div>
+          <h3>Certified rational Jacobi tolerance budget</h3>
+          <label for="tolRange">
+            <span>Target tolerance <code>ε</code> on <code>M = [[5, 2], [2, 2]]</code></span>
+            <strong class="mono" id="tolVal">10⁻⁸</strong>
+          </label>
+          <input id="tolRange" type="range" min="1" max="12" value="8" step="1">
+          <div class="lab-readout" id="jacobiReadout" aria-live="polite"></div>
+          <small>For <code>M = [[5, 2], [2, 2]]</code> (eigenvalues <code>6</code> and <code>1</code>, <code>G = 37</code>, <code>s = 8</code>), <code>JacobiBudget</code> sets <code>b = D(32K(G+1)/ε)</code> and plane cap <code>F = K²D(s/ε²)</code>. Residual checking stops after 1 plane.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reproduce" style="border-bottom:0">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Reproducibility &amp; Local Setup</div>
+          <h2>Verify the recorded audit or build with Lean 4.19.0</h2>
+          <p>Run the recorded 1,809-theorem axiom check and all 35 SymPy notebook cells in seconds with Python 3, or rebuild every Lean module from source with Elan and Lake.</p>
+        </div>
+      </div>
+
+      <div class="repro-grid">
+        <div class="code-panel">
+          <div class="code-head">
+            <h4>1. Offline axiom audit &amp; 35-cell SymPy replay</h4>
+            <button class="copy-btn" data-copy="cmdOffline">Copy</button>
+          </div>
+          <pre class="term"><code id="cmdOffline">git clone https://github.com/piyush314/forsee.git
+cd forsee
+shasum -a 256 -c checksums.sha256
+python3 tools/check.py --recorded
+python3 -m pip install -r requirements.txt
+python3 tools/replay.py
+python3 structured.py</code></pre>
+          <p>Verifies SHA-256 integrity across all repository files, checks all 1,809 theorems in <code>verification.txt</code> against standard Lean axioms, and executes all 35 notebook assertions.</p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-head">
+            <h4>2. Full Lean 4.19.0 kernel build &amp; 10 demos</h4>
+            <button class="copy-btn" data-copy="cmdLean">Copy</button>
+          </div>
+          <pre class="term"><code id="cmdLean">lake update
+lake exe cache get
+lake build
+python3 tools/check.py
+for file in *Demo.lean; do
+  lake env lean "$file" || exit 1
+done</code></pre>
+          <p>Requires Elan, Git, and Python 3.10+. Rebuilds all 146 modules under pinned <code>leanprover/lean4:v4.19.0</code> and Mathlib <code>v4.19.0</code>, reruns <code>Audit.lean</code>, and executes all ten <code>*Demo.lean</code> files.</p>
+        </div>
+      </div>
+
+      <div class="code-panel" style="margin-top:18px">
+        <div class="code-head">
+          <h4>BibTeX citations (FORSEE &amp; the four formalized manuscripts)</h4>
+          <button class="copy-btn" data-copy="cmdBib">Copy BibTeX</button>
+        </div>
+        <pre class="term"><code id="cmdBib">@misc{sao2026forsee,
+  title        = {{FORSEE}: Formalized Matrix Arithmetic in {Lean} 4},
+  author       = {Sao, Piyush and Miniskar, Narasinga and Valero-Lara, Pedro and Teranishi, Keita and Seal, Sudip},
+  year         = {2026},
+  howpublished = {\url{https://piyushsao.org/forsee/}},
+  note         = {1,809 Lean 4.19.0 theorems across 146 modules; repository at \url{https://github.com/piyush314/forsee}}
+}
+
+@article{sao2026rounding,
+  title   = {Product-Aware Deterministic Rounding for Quantized Matrix Multiplication},
+  author  = {Sao, Piyush and Miniskar, Narasinga and Valero-Lara, Pedro and Teranishi, Keita and Seal, Sudip},
+  journal = {arXiv preprint arXiv:2609.31641},
+  year    = {2026}
+}
+
+@article{sao2026nuclearnorm,
+  title   = {A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products},
+  author  = {Sao, Piyush and Miniskar, Narasinga and Valero-Lara, Pedro and Teranishi, Keita and Seal, Sudip},
+  journal = {arXiv preprint arXiv:2609.05641},
+  year    = {2026}
+}
+
+@article{sao2026secondmoment,
+  title   = {A Second-Moment Theory for Floating-Point Reduction Trees},
+  author  = {Sao, Piyush and Miniskar, Narasinga and Valero-Lara, Pedro and Teranishi, Keita and Seal, Sudip},
+  journal = {arXiv preprint arXiv:2607.18758},
+  year    = {2026}
+}
+
+@article{sao2026contraction,
+  title   = {Contraction-Gauge Preconditioning for Quantized Matrix Multiplication},
+  author  = {Sao, Piyush and Miniskar, Narasinga and Valero-Lara, Pedro and Teranishi, Keita and Seal, Sudip},
+  journal = {arXiv preprint arXiv:2607.18745},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+
+    <footer>
+      <div>FORSEE · Piyush Sao, Narasinga Miniskar, Pedro Valero-Lara, Keita Teranishi, and Sudip Seal</div>
+      <div>
+        <a href="guide.html">Interactive Proof Explorer</a> ·
+        <a href="MatrixLab.ipynb" download="MatrixLab.ipynb">MatrixLab.ipynb</a> ·
+        <a href="https://github.com/piyush314/forsee" rel="noopener">GitHub</a> ·
+        <a href="https://piyushsao.org/projects/">All Projects</a> ·
+        <a href="https://piyushsao.org/">piyushsao.org</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const threads = [
+      {
+        label: "1. Two-Sided Moments & Dither",
+        mods: 18,
+        paper: "preconditioning",
+        paperName: "Paper 01 · Preconditioning",
+        demo: "Demo.lean",
+        summary: "Expands perturbed matrix products under centered diagonal noise covariances, proves exact saturated dither laws with boundary ties, shows how round-to-nearest can reverse dither rankings on INT8, and solves continuous and integer bit-allocation splits.",
+        modules: ["Moments", "Weighted", "Preconditioning", "Supplement", "DitherGrid", "Quantizers", "Ranges", "Directions", "Allocation", "Fourier", "Occupancy", "Scaling", "Partitions", "Search"],
+        theorems: ["dot_error", "bounded_dither_law", "best_split", "water_filling"]
+      },
+      {
+        label: "2. Hanson–Wright Concentration",
+        mods: 7,
+        paper: "preconditioning",
+        paperName: "Paper 01 · Preconditioning",
+        demo: "Demo.lean",
+        summary: "Proves sub-Gaussian matrix concentration from independent standardized entries with Orlicz ψ₂ norm at most κ (including zero noise scales), bounding the upper tail of ‖XᵀM‖² above tr S + 1024(κ+1)⁴(√(‖S‖²_F t) + Lt) by exp(−t) and combining row/column bounds without cross-factor independence.",
+        modules: ["HWScalar", "HWMatrix", "HWIntegral", "HWBound", "HansonWright", "Concentration", "Certificate"],
+        theorems: ["theorem_B1", "row_concentration", "certificate_bound"]
+      },
+      {
+        label: "3. Structured Planner & Rational Jacobi",
+        mods: 23,
+        paper: "preconditioning",
+        paperName: "Paper 01 · Preconditioning",
+        demo: "StructuredDemo.lean · JacobiDemo.lean",
+        summary: "Generates rational orthogonal gauge dictionaries directly in Lean (farthest-first log-offset profiles, butterfly heads, fold active-set certificates, held-out calibration) and proves input-tuned rational Jacobi convergence, eigenspace projector rates, and fixed-precision stagnation counterexamples.",
+        modules: ["FoldLP", "FoldOptimal", "FoldSolver", "FoldPipeline", "Structured", "StructuredProfiles", "StructuredRotations", "StructuredSpectrum", "JacobiRate", "JacobiProjector", "JacobiStagnation", "JacobiBudget", "JacobiSolve", "JacobiPlanner"],
+        theorems: ["proposalsAt", "solve_tolerance_spec", "projectors_converge", "fixed_precision_stalls", "tuned_planner"]
+      },
+      {
+        label: "4. Nuclear-Norm Floor & Gauges",
+        mods: 3,
+        paper: "nuclear",
+        paperName: "Paper 02 · Nuclear Floor",
+        demo: "Demo.lean",
+        summary: "Reduces range-based quantization error to Frobenius energy products, constructs thin SVD witnesses to prove the ‖AB‖²_∗ / K lower bound, builds invertible gauge balancing paths for singular matrices, and proves global optimality of balanced + Hadamard/DCT-II flattening.",
+        modules: ["Nuclear", "NuclearExtensions", "NuclearProbability"],
+        theorems: ["svd_energy_bound", "nuclear_floors", "balance_infimum", "hadamard_glb"]
+      },
+      {
+        label: "5. Floating-Point Reduction Trees",
+        mods: 2,
+        paper: "trees",
+        paperName: "Paper 03 · Reduction Trees",
+        demo: "Demo.lean",
+        summary: "Represents reduction trees via leaf-ancestor incidence matrices K_T = DᵀD, separates variance (Λ₁) and mean (Λ₂) partial-sum costs, proves conditional GEMM recurrences, blocked exponent regimes, Huffman optimality, and the Proposition 4.4 zero-weight counterexample.",
+        modules: ["Trees", "TreeLimits"],
+        theorems: ["kernel_cost", "conditional_gemm", "blocked_exponents", "huffman_entropy", "zero_weight_obstruction"]
+      },
+      {
+        label: "6. Null-Space Rounding & Signed Walk",
+        mods: 14,
+        paper: "discrepancy",
+        paperName: "Paper 04 · Rounding",
+        demo: "Demo.lean · PostDemo.lean",
+        summary: "Eliminates fractional coordinates along null directions down to rank(V), bounds deterministic potential loss by OPT_dyn + rR²/4, and formalizes the constructive signed discrepancy walk with variance proxy 40 and unbiased rational ticket sampling.",
+        modules: ["Discrepancy", "RoundingExtensions", "WalkNet", "WalkPotential", "WalkSteps", "WalkProcess", "WalkSampler", "WalkProof", "WalkCorollary", "WalkRational", "WalkTickets"],
+        theorems: ["reduce", "complete", "dynamic_optimal", "draw_bounds"]
+      },
+      {
+        label: "7. Ellipsoid Solver & Boolean Gates",
+        mods: 38,
+        paper: "discrepancy",
+        paperName: "Paper 04 · Rounding",
+        demo: "BitCostDemo.lean · ExecBoxDemo.lean · ExecutionDemo.lean",
+        summary: "Proves polynomial operand bit-widths across rational ellipsoid cuts, minor-ratio Gaussian pivots, and heavy-row enumeration, then instruments the live solvers over 24 verified Boolean gate networks to derive end-to-end polynomial gate guarantees.",
+        modules: ["SolverSearch", "SolverRound", "SolverPipeline", "SolverPivot", "SolverComplete", "BitCostCells", "BitCostWords", "BitCostEuclid", "BitCostRoots", "BitCostRational", "BitCostScalar", "ExecGates", "ExecSolvers", "ExecEndToEnd", "ExecPolynomial"],
+        theorems: ["boxSolve_spec", "scalar_spec", "allowance_cubic", "run_three_gates", "run_heavy_gates", "three_guarantee", "heavy_guarantee"]
+      },
+      {
+        label: "8. Cook–Levin & Verifier Equivalence",
+        mods: 41,
+        paper: "discrepancy",
+        paperName: "Paper 04 · Rounding",
+        demo: "HardnessDemo.lean · CutDemo.lean · ReplayDemo.lean",
+        summary: "Formalizes one-tape binary branching machines from scratch, compiles computations to 3-CNF (T + 1 + 6s³T(T+1) + u clauses), reduces 3-SAT to base-16 PARTITION and simple-graph MAX-CUT (1+11m vertices, 13m edges), proves MachineNP ↔ StreamNP, and refutes arbitrary prefix-free Wire compilation via diagonalization.",
+        modules: ["CookMachine", "CookGates", "CookTableau", "CookUniform", "PartitionGadget", "CutHardGadget", "CutHard", "SourceHardness", "ReplayTape", "VerifierEquivalence", "EncodedVerifier", "WireDiagonal", "WireBoundary"],
+        theorems: ["machine_iff_stream", "wire_iff", "valid_probe", "unrestricted_equivalence_false", "pay_only_if"]
+      }
+    ];
+
+    const tabsEl = document.getElementById("threadTabs");
+    const panelEl = document.getElementById("threadPanel");
+    function selectThread(idx) {
+      tabsEl.innerHTML = threads.map((t, i) =>
+        `<button role="tab" aria-pressed="${i === idx}" onclick="selectThread(${i})">${t.label}</button>`
+      ).join("");
+      const t = threads[idx];
+      panelEl.innerHTML = `
+        <div>
+          <div class="eyebrow">${t.paperName} · ${t.mods} Lean modules</div>
+          <h3 style="margin-top:6px">${t.label.replace(/^\d+\.\s*/, "")}</h3>
+          <p>${t.summary}</p>
+          <div class="chips" style="margin-top:14px">
+            ${t.theorems.map(th => `<a class="chip" href="guide.html#${t.paper}">${th}</a>`).join("")}
+          </div>
+          <div style="margin-top:16px">
+            <a class="btn" href="guide.html#${t.paper}">Inspect in Proof Explorer →</a>
+          </div>
+        </div>
+        <div class="thread-meta">
+          <div><strong>Representative modules (${t.mods} total in subsystem)</strong><br>
+            <span class="mono" style="font-size:12.5px;color:var(--text)">${t.modules.map(m => m + ".lean").join(", ")}</span>
+          </div>
+          <div><strong>Executable Lean harness</strong><br><code>${t.demo}</code></div>
+        </div>
+      `;
+    }
+    selectThread(0);
+
+    const widthRange = document.getElementById("widthRange");
+    const wVal = document.getElementById("wVal");
+    const gateReadout = document.getElementById("gateReadout");
+    function updateGates() {
+      const w = Number(widthRange.value);
+      const add = 5 * w;
+      const mul = w * (14 * w + 5);
+      const div = w * (11 * w + 12);
+      const gcd = 2 * w * (div + 15 * w);
+      const cap = 3140 * (w ** 3) + 10861 * (w ** 2) + 11836 * w + 4153;
+      const f = n => n.toLocaleString("en-US");
+      wVal.textContent = w;
+      gateReadout.innerHTML =
+        `Natural add (5w)            : ${f(add)} gates<br>` +
+        `Natural multiply w(14w+5)   : ${f(mul)} gates<br>` +
+        `Quotient &amp; rem w(11w+12)    : ${f(div)} gates<br>` +
+        `Euclidean GCD               : ${f(gcd)} gates<br>` +
+        `<strong>24-opcode cubic bound       : ${f(cap)} gates</strong>`;
+    }
+    widthRange.addEventListener("input", updateGates);
+    updateGates();
+
+    const tolRange = document.getElementById("tolRange");
+    const tolVal = document.getElementById("tolVal");
+    const jacobiReadout = document.getElementById("jacobiReadout");
+    const supDigits = ["⁰","¹","²","³","⁴","⁵","⁶","⁷","⁸","⁹"];
+    const toSup = n => String(n).split("").map(c => supDigits[Number(c)]).join("");
+    function updateJacobi() {
+      const n = Number(tolRange.value);
+      const scale = 10n ** BigInt(n);
+      const bitLen = z => z.toString(2).length;
+      const b = bitLen(32n * 2n * 38n * scale);
+      const f = 4 * bitLen(8n * scale * scale);
+      tolVal.textContent = "10⁻" + toSup(n);
+      jacobiReadout.innerHTML =
+        `Angle precision budget b    : ${b} bisections / plane<br>` +
+        `Certified plane cap F       : ${f} planes (1 used on M)<br>` +
+        `Target squared residual     : ≤ 10⁻${toSup(2 * n)}<br>` +
+        `<strong>Fixed-${b}-bit stall witness  : residual² stays 8 without tuning</strong>`;
+    }
+    tolRange.addEventListener("input", updateJacobi);
+    updateJacobi();
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const text = document.getElementById(btn.dataset.copy).textContent;
+        navigator.clipboard.writeText(text).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = "Copied ✓";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

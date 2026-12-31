@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORSEE Proof Guide · 1,809 Lean 4 Theorems Across Four Papers</title>
+<meta name="description" content="Interactive Lean 4.19.0 proof explorer for FORSEE: inspect 1,809 machine-checked theorems, 95 paper claims, 127 numbered equations, and 146 Lean modules across four manuscripts.">
+<link rel="canonical" href="https://piyushsao.org/forsee/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Piyush Sao">
+<meta property="og:title" content="FORSEE Proof Guide · 1,809 Lean 4 Theorems Across Four Papers">
+<meta property="og:description" content="Interactive Lean 4.19.0 proof explorer for FORSEE: inspect 1,809 machine-checked theorems, 95 paper claims, 127 numbered equations, and 146 Lean modules across four manuscripts.">
+<meta property="og:url" content="https://piyushsao.org/forsee/guide.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FORSEE Proof Guide · 1,809 Lean 4 Theorems Across Four Papers">
+<meta name="twitter:description" content="Interactive Lean 4.19.0 proof explorer for FORSEE: inspect 1,809 machine-checked theorems, 95 paper claims, 127 numbered equations, and 146 Lean modules across four manuscripts.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313383e'/%3E%3Cpath d='M10 6H6V26H10M22 6H26V26H22' fill='none' stroke='%23f2f6ee' stroke-width='1.5'/%3E%3Cpath fill='%2388d9be' d='M10 10h5v5h-5zM17 17h5v5h-5z'/%3E%3Cpath fill='%23f0be78' d='M17 10h5v5h-5zM10 17h5v5h-5z'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"FORSEE Interactive Proof Guide","url":"https://piyushsao.org/forsee/guide.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"Interactive Lean 4.19.0 proof explorer for FORSEE covering 1,809 machine-checked theorems across 146 modules and four manuscripts on quantized matrix multiplication and floating-point reduction trees.","isPartOf":{"@type":"SoftwareSourceCode","name":"FORSEE — Formalized Matrix Arithmetic in Lean 4","codeRepository":"https://github.com/piyush314/forsee","url":"https://piyushsao.org/forsee/","programmingLanguage":"Lean 4"},"author":[{"@type":"Person","name":"Piyush Sao","url":"https://piyushsao.org/"},{"@type":"Person","name":"Narasinga Miniskar"},{"@type":"Person","name":"Pedro Valero-Lara"},{"@type":"Person","name":"Keita Teranishi"},{"@type":"Person","name":"Sudip Seal"}]}
+</script>
+<style>
+:root{--base:#fafaf6;--ink:#172f35;--text:#2b454b;--muted:#52696e;--rule:#d3dcd7;--paper:#fff;--teal:#006d61;--warm:#a24d14;--pale:#e4f2ec;--code:#102c34;--mono:ui-monospace,'DejaVu Sans Mono',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text);font:15px/1.55 system-ui,-apple-system,sans-serif}a,button{color:var(--teal);cursor:pointer;text-underline-offset:3px}button,input,select{font:inherit}button{border:none;background:none;padding:0}button:hover,a:hover{text-decoration:underline}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #eeaa52;outline-offset:3px}h1,h2,h3,h4,p{margin:0}h1,h2,h3{color:var(--ink);font-weight:550;letter-spacing:-.025em;line-height:1.15}h1{font:normal clamp(34px,4vw,52px)/1.08 var(--serif);letter-spacing:-.035em}h2{font:normal clamp(28px,2.9vw,39px)/1.13 var(--serif);letter-spacing:-.03em}h3{font-size:22px}h4{font-size:16px}small,.muted{color:var(--muted)}small{font-size:13px}b,strong{font-weight:640}code,.mono,.eyebrow{font-family:var(--mono)}code{font-size:.89em;overflow-wrap:anywhere}.wrap{width:min(1170px,92%);margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;padding:20px 0 16px;border-bottom:1px solid var(--rule);gap:12px;flex-wrap:wrap}.brand,.actions,.tabs,.line,.head,.tools,.statrow,.sub{display:flex;align-items:center;gap:16px}.brand{font-weight:670;gap:11px}.eyebrow{font-size:11.5px;letter-spacing:.09em;font-weight:650;color:var(--teal);text-transform:uppercase}.actions{font-size:14px;font-weight:550}.actions a{text-decoration:none}.actions a:hover{text-decoration:underline}.button{border:1px solid #a8bbb5;border-radius:7px;padding:8px 13px;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:7px;text-decoration:none}.primary{background:var(--ink);color:white;border-color:var(--ink)}.mast{padding:28px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:24px}.mast p{margin-top:9px;color:var(--muted)}.numbers{display:flex;gap:28px;flex-shrink:0}.numbers b{display:block;font:normal 32px/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}.numbers small{font-size:12px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid var(--rule)}.tabs button{position:relative;text-align:left;padding:14px 6px;color:var(--muted);font-size:15px;font-weight:600}.tabs button span{font:12px var(--mono);margin-right:10px;color:var(--muted)}.tabs button[aria-pressed=true]{color:var(--teal);box-shadow:inset 0 -3px var(--teal)}.tabs button[aria-pressed=true] span{color:inherit}.part{padding:28px 0 0}.paperhead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.paperhead h2{max-width:920px}.paperhead .eyebrow{margin-bottom:8px}.paperhead .button{flex-shrink:0;font-size:14px}.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch}.explain{padding:0 14px 0 0}.equation{font:normal clamp(19px,2vw,26px)/1.46 var(--serif);color:var(--ink);margin:13px 0;padding:11px 0 11px 18px;border-left:3px solid #6aa794}.trail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.chip{display:inline-block;font:12px/1.4 var(--mono);color:#075f56;padding:4px 7px;border:1px solid #cbded6;background:#f0f7f3;border-radius:5px;overflow-wrap:anywhere;text-align:left}.lab{border-radius:12px;padding:21px 23px;background:var(--code);color:#d8ebe8;min-width:0;display:flex;flex-direction:column;gap:14px}.lab .eyebrow{color:#92dac9}.lab small{color:#bfcecf}.lab h3{font-size:18px;letter-spacing:0;color:white}.lab label{font-size:14px}.lab .line{justify-content:space-between;flex-wrap:wrap;gap:5px}.lab input{width:100%;accent-color:#7ddbc8;cursor:pointer}.lab output,.lab b{color:#fff;font-family:var(--mono);font-size:15px}.lab .statrow{justify-content:space-between;gap:12px}.lab .statrow>div{flex:1}.lab .statrow b{display:block;margin-top:1px;font-size:21px;letter-spacing:-.02em;font-weight:500}.track{height:8px;border-radius:3px;overflow:hidden;background:#34515a;margin-top:5px}.fill{display:block;height:100%;background:#79cfbb;transition:width .12s}.fill.b{background:#f7bf77}.bar{margin-top:9px}.bar:first-child{margin-top:0}.bar .line{font-size:13px}.note{margin-top:17px;border:1px solid #e6c9a7;padding:13px 17px;background:#fbf1e5;border-radius:7px;color:#71380e}.note button{color:inherit;font-weight:650;text-decoration:underline}.rule{border-top:1px solid var(--rule);margin:27px 0 20px}.head{justify-content:space-between;flex-wrap:wrap;margin-bottom:13px}.switch{display:flex;gap:2px;background:#e9eeea;padding:4px;border-radius:8px}.switch button{border-radius:5px;color:var(--muted);padding:6px 11px;font-size:14px}.switch button[aria-pressed=true]{background:white;color:var(--ink);font-weight:650;box-shadow:0 1px 4px #142a2b14}.tools{flex-wrap:wrap;gap:10px;margin:14px 0}.tools input,.tools select,dialog select{background:white;border:1px solid #becdc7;border-radius:7px;padding:9px 12px;color:var(--ink);min-width:0;max-width:100%;font-size:14px}.tools input{flex:1;min-width:min(240px,100%)}.tools small{margin-left:auto}.badge{padding:4px 9px;font-size:12px;border-radius:5px;display:inline-block;font-weight:600;white-space:nowrap;background:#e5eae9;color:#435c65}.full{background:#d9eee3;color:#065948}.partial{background:#f9eace;color:#84400d}.open{color:#4f5666;background:#eaebef}.exception{background:#f8dfda;color:#822816}.definition{color:#344e83;background:#e0e9f6}.question{color:#614780;background:#eee7f5}.row{border-bottom:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:163px 1fr;gap:19px;scroll-margin:10px}.row:first-child{border-top:1px solid var(--rule)}.row .tag{font-weight:600;color:var(--ink)}.row .ref{font-size:13px;display:block;margin:3px 0 7px}.row h4{color:var(--ink);margin-bottom:4px;letter-spacing:-.012em}.row p{font-size:14.5px;max-width:900px}.row .trail{gap:6px;margin-top:10px}.eqs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px}.eqs a,.decl{padding:12px 0;display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);text-decoration:none;text-align:left;font-size:14px}.eqs small,.decl small{margin-left:auto;white-space:nowrap}.eqs .mono{font-size:12px}.decl{width:100%;flex-wrap:wrap}.decl code{font-size:13px}.decl .badge{min-width:78px;text-align:center}.help{background:white;border:1px solid var(--rule);border-radius:9px;margin:20px 0}.help summary{font-weight:620;color:var(--ink);cursor:pointer;padding:13px 18px}.help div{padding:0 18px 17px}.help p+p{margin-top:9px}.help table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 18px}.help th,.help td{border-bottom:1px solid var(--rule);text-align:right;padding:7px}.help th:first-child,.help td:first-child{text-align:left}.help pre{background:var(--base);padding:13px;overflow:auto;border:1px solid var(--rule)}footer{padding:20px 0 52px;color:var(--muted);font-size:13px;line-height:1.7}dialog{width:min(1120px,96vw);max-width:96vw;height:min(900px,90vh);padding:0;border:0;border-radius:12px;background:#f5f7f4;color:var(--ink)}dialog::backdrop{background:#0a2329a8}.modalbar{padding:15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.modalbar b{font-size:14px}.modalbar select{flex:1;max-width:58vw}.modalbar .close{font-size:24px;line-height:1}.source{height:calc(100% - 76px);overflow:auto;background:#0d252d;color:#e5eeef;padding:14px 0;font:13px/1.65 var(--mono);white-space:pre;tab-size:2}.source>div{width:max-content;min-width:100%;padding-right:16px}.source .ln{display:inline-block;width:56px;padding-right:13px;text-align:right;color:#8aa2a5;user-select:none}.source .focus{background:#16443f}.source .start{box-shadow:inset 3px 0 #e7b66b}.source .cm{color:#9dd7bc}.empty{padding:30px 0}.summary{display:flex;flex-wrap:wrap;gap:8px}.statrow .mono{color:#fff}.print{display:none}
+@media(max-width:890px){.duo{grid-template-columns:1fr}.numbers{gap:14px}.mast{flex-wrap:wrap}.numbers b{font-size:26px}.tabs button span{display:none}.tabs button{text-align:center;font-size:14px}.eqs{grid-template-columns:1fr 1fr}.explain{padding:0}.help div{overflow:auto}}@media(max-width:610px){.wrap{width:91%}.brand{font-size:14px}.topline{gap:8px}.actions{font-size:13px;gap:10px}.tabs{grid-template-columns:1fr 1fr}.tabs button{text-align:left;padding:10px 4px}.tabs button span{display:inline;margin-right:6px}.mast{gap:16px;padding:20px 0}.paperhead{flex-direction:column;gap:12px}.row{grid-template-columns:1fr;gap:8px}.row .ref{display:inline;margin:0 12px}.row .badge{float:right}.lab{padding:17px}.lab .statrow b{font-size:17px}.eqs{grid-template-columns:1fr}.modalbar select{max-width:70vw}.modalbar b{display:none}.source{font-size:12px;height:calc(100% - 78px)}.head{gap:10px}.numbers{width:100%;justify-content:space-between}.decl small{margin:0}.switch button{font-size:13px;padding:6px 9px}.button{font-size:13px}.help th,.help td{padding:5px}.tools select{max-width:70%}}@media print{.topline,.tabs,.tools,.switch,.lab,.button,dialog,.help,footer,.trail{display:none}.duo{display:block}.row{break-inside:avoid}body{background:white}}
+
+.release{margin:0 0 18px;border:1px solid var(--rule);background:#fff;padding:10px 15px;border-radius:9px}
+.release summary{cursor:pointer;font-weight:620;color:var(--teal)}
+.release p{margin:8px 0 10px}
+.release ul{padding-left:22px}
+.release li{padding:2px 0}
+.release button{color:var(--teal);padding:3px 0;border:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.revision{font-size:12px;color:var(--teal);display:block;font-weight:600;margin-top:7px}
+.morelinks summary{font-size:13px;color:var(--teal);cursor:pointer;margin:9px 0}
+.chip{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.row>div{min-width:0}
+.note{overflow-wrap:anywhere}
+@media(max-width:600px){.release{font-size:14px}.mast h1{font-size:30px}.release summary{line-height:1.45}.chip{word-break:break-word}.tools select{max-width:100%}}
+.newpaths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 5px}
+.newpaths>section{background:#f2f7f6;border-radius:7px;padding:14px 17px;min-width:0}
+.newpaths ul{list-style:none;padding:0;margin:6px 0 0}
+.newpaths button{font-size:14px}
+@media(max-width:760px){.newpaths{grid-template-columns:1fr}}
+.tools4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tools4 section{min-width:0;padding:16px;border:1px solid var(--rule);border-radius:7px;background:var(--base)}
+.tools4 h3{margin:4px 0 11px}.tools4 input{accent-color:var(--teal)}
+.tools4 input[type=range]{width:100%;display:block;margin:9px 0}
+.tools4 p{font-variant-numeric:tabular-nums}.tools4 small{display:block;color:var(--muted);margin-bottom:9px}
+#litset{display:flex;align-items:center;gap:10px}
+#litset label{display:inline-flex;gap:5px;align-items:center;background:white;border:1px solid var(--rule);border-radius:4px;padding:6px 12px 6px 7px;cursor:pointer}
+#litset label:has(:checked){background:#e4f2ec;border-color:var(--teal)}
+#gateBits{color:var(--teal)}
+@media(max-width:760px){.tools4{grid-template-columns:1fr}#litset{gap:5px}}
+.boundary5{padding:12px 16px;background:#f2f7f6;border-radius:7px}
+.boundary5 select,#play5 select{border:1px solid #b0c5bd;border-radius:5px;background:white;padding:5px 8px;color:var(--ink);max-width:100%}
+.boundary5 small{display:block;color:var(--muted);padding:0 0 5px}
+#layout5{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:10px 0}
+#layout5 code{padding:4px 10px;background:#16434a;color:white;border-radius:4px;letter-spacing:1px;font-size:15px}
+#layout5 code+code{background:#f9d59d;color:#422d13}#layout5 b{margin-left:6px;font-size:14px}
+.previous{padding:8px 0 0}.previous summary{font-size:14px}
+.total5{background:#dce7e2;border-radius:10px;height:7px;overflow:hidden;margin-bottom:12px}
+#fill5{height:100%;background:var(--teal)}
+#play5 label{font-size:14px}#play5 small{line-height:1.5}
+@media(max-width:550px){.boundary5 select,#play5 select{display:block;margin-top:6px}}
+</style></head><body>
+<div class="wrap">
+<header class="topline"><div class="brand"><a href="./" style="display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none"><svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="FORSEE"><rect width="32" height="32" rx="6" fill="#13383e"/><path d="M10 6H6V26H10M22 6H26V26H22" fill="none" stroke="#f2f6ee" stroke-width="1.5"/><path fill="#88d9be" d="M10 10h5v5h-5zM17 17h5v5h-5z"/><path fill="#f0be78" d="M17 10h5v5h-5zM10 17h5v5h-5z"/></svg><span>FORSEE</span></a> <span class="muted">/</span> <span class="mono">Lean 4.19 · v5</span></div>
+<div class="actions"><a href="./">← Project overview</a><a href="https://github.com/piyush314/forsee" rel="noopener">GitHub ↗</a><button id="how">Verification &amp; setup</button><a class="button primary" id="notebook" download="MatrixLab.ipynb">SymPy notebook ↓</a></div></header>
+<section class="mast"><div><h1>FORSEE · Matrix arithmetic in Lean</h1><p>Four papers on quantization and reduction trees · 81 proved entries and one counterexample.</p></div>
+<div class="numbers"><div><b>@@NUM@@</b><small>Lean theorems</small></div><div><b>@@NROWS@@</b><small>Guide entries</small></div><div><b>127</b><small>Equations</small></div></div></section>
+<details class="release" id="release"><summary>New in v5 · Machine equivalence, solver execution and spectral convergence</summary>
+<p><b>What a verifier can read.</b> A machine on binary strings and a typed certificate verifier using two lists for its tape recognize the same languages. The unrestricted claim for every prefix-free representation fails even if we consider only valid codes. Try changing the rule that locates the first field.</p>
+<div class="boundary5">
+<label for="boundary">First field ends <select id="boundary"><option value="0">after the key</option><option value="1">after two more bits</option></select></label>
+<div id="layout5" aria-live="polite"></div>
+<small>The same bits illustrate two possible codebooks. Each codebook fixes a unique split. In Lean, a diagonal argument chooses one codebook for which no machine can recover the answer for every key.</small>
+<div><button onclick="proof4('machine_iff_stream')">Two-way construction</button> · <button onclick="proof4('valid_probe')">Valid codes</button> · <button onclick="proof4('unrestricted_equivalence_false')">Counterexample</button></div>
+</div>
+<div class="tools4" id="play5">
+<section><div class="eyebrow">Replay an execution</div><h3>Where the gates go</h3>
+<label for="whichrun">Lean run <select id="whichrun"><option value="0">Algorithm 3</option><option value="1" selected>Heavy · ε = 1</option><option value="2">Heavy · ε = 4</option></select></label>
+<p id="bill5" aria-live="polite"></p><div class="total5"><div id="fill5"></div></div>
+<small>Recorded from ExecutionDemo.lean with D = [1], bias −½ and η = 1. The threshold selects the row exactly when ε &lt; 3. The bar compares the gate bill with the largest of these runs. The bound follows from the input and includes all visited branches.</small>
+<div><button onclick="proof4('run_three_gates')">Algorithm 3 proof</button> · <button onclick="proof4('run_heavy_gates')">Heavy proof</button></div>
+</section>
+<section><div class="eyebrow">Rational Jacobi iteration</div><h3>Set an error tolerance</h3>
+<label for="tol5">Absolute error ≤ <b id="err5"></b></label>
+<input type="range" min="1" max="12" step="1" value="8" id="tol5">
+<p id="planes5" aria-live="polite"></p>
+<small>For M = [[5, 2], [2, 2]], compute the certified cap from integer bit lengths. The stopping rule checks the actual residual. Eigenvalues are 6 and 1. Increasing plane count alone can stall on other inputs.</small>
+<div><button onclick="jac5('solve_tolerance_spec')">Tolerance proof</button> · <button onclick="jac5('projectors_converge')">Projectors</button> · <button onclick="jac5('fixed_precision_stalls')">Stalled case</button></div>
+</section></div>
+<div id="gaps" class="newpaths"></div>
+<details class="previous"><summary>More experiments · SAT reductions and arithmetic prices</summary>
+<div class="tools4">
+<section>
+<div class="eyebrow">One 3-SAT clause</div><h3>Change the literal values</h3>
+<div id="litset" role="group" aria-label="Literal truth values"><label><input type="checkbox" checked> ℓ₁</label><span> ∨ </span><label><input type="checkbox"> ℓ₂</label><span> ∨ </span><label><input type="checkbox"> ℓ₃</label></div>
+<p id="clauseResult" aria-live="polite"></p>
+<small>On the side without the anchor, the three occurrences and slack items worth 1 and 2 must total 4. The graph calculation tries all 32 colorings of the five private vertices, fixing the complement vertices to match your assignment.</small>
+<div><button onclick="proof4('rowCheck')">PARTITION column</button> · <button onclick="proof4('pay_only_if')">Cut proof</button></div>
+</section><section>
+<div class="eyebrow">Scalar operations</div><h3>Change the word width</h3>
+<label for="gateWidth">Operand bits <b id="gateBits"></b></label>
+<input id="gateWidth" type="range" min="1" max="128" value="8" step="1">
+<p id="gateResult" aria-live="polite"></p>
+<small>Each AND, OR, XOR or NOT costs one gate. The common bound covers every legal opcode, including rational arithmetic. Routing, constants and fan-out are free.</small>
+<div><button onclick="proof4('scalar_spec')">Exact counts</button> · <button onclick="proof4('allowance_cubic')">Common bound</button></div>
+</section></div>
+</details><p>See “Verification &amp; setup” for the model definitions and the arithmetic cost convention. The seven questions from the authors and the counterexample to Proposition 4.4 remain separate.</p></details>
+<nav class="tabs" id="papers" aria-label="Papers"></nav>
+<main><section class="part" id="chapter"></section>
+<div class="rule"></div>
+<div class="head"><h3 id="indexTitle">Proof guide</h3><div class="switch" id="views" aria-label="Index views"></div></div>
+<div id="statuskey" class="summary"></div>
+<div class="tools"><input id="query" type="search" aria-label="Search this paper" placeholder="Search this paper by result, name or topic"><select id="filter" aria-label="Filter by coverage"></select><small id="count" aria-live="polite"></small></div>
+<div id="listing"></div>
+<details class="help" id="setup"><summary>Verification, coverage and local setup</summary><div>
+<p><strong>Read each scope.</strong> A green entry covers its stated mathematical claim. The complexity model, solver assumptions and search domain are part of each statement. Read the Lean signature for the exact quantifiers. A single paper statement may require many Lean declarations. Some entries reuse a declaration.</p>
+<p><strong>Hardness.</strong> MachineNP uses a binary-branching tape machine, a polynomial accepting witness and no false acceptance at any time. Its exact verifier form, StreamNP, reads a certificate with a finite state and two lists. The typed instruction set can execute this fold in polynomial time. The general InNP verifier allows arbitrary prefix-free Wire encodings. Typed projection can expose a field whose boundary is uncomputable from the bits. The encoded equivalence fails at this level of generality. Whether all unrestricted InNP verifiers on ordinary raw binary inputs compile to the tape model is a separate question.</p>
+<p><strong>Solver execution.</strong> The Lean runs emit the arithmetic calls made on visited paths. The one-parameter polynomials bound Algorithm 3 and the per-leaf work of heavy enumeration. Each operand uses its actual magnitude width. The results count Boolean gates for the 24 scalar networks. They exclude the costs of control, indexing, allocation, memory movement, fan-out, routing and the host runtime. Dense PSD recognition still uses a domain promise.</p>
+<p><strong>Spectral convergence.</strong> For symmetric rational M and positive rational ε, solveTolerance returns an orthogonal frame with residual norm and every sorted eigenvalue error at most ε. Both precision and plane count enter the rate. Whole eigenspace projectors converge, even with repeated eigenvalues. Individual vectors in a tied eigenspace need not have a canonical limit. The rotation budget excludes rational bit growth. The fold grid can be exponential.</p>
+<p>Amber entries have a proved subresult and a remaining obligation. A definition records a convention or hypothesis. A gap is material with no proof in this project. An author question is open in the supplied paper. A counterexample marks a failure of a statement as printed. The equation index locates displays independently of proof coverage.</p>
+<div style="padding:0;overflow:auto" id="summarytable"></div>
+<p>Lean 4.19.0 and Mathlib v4.19.0 checked all @@MODS@@ modules and their combined import. The audit queries each theorem with <code>#print axioms</code>. Allowed dependencies are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The project contains no admitted proof or custom axiom. The audit does not compare the formal statements to the PDFs. That comparison is documented entry by entry.</p>
+<p>From the extracted project directory with Elan, Git and Python 3 installed, run the following commands. The first build needs access to the pinned dependencies.</p>
+<pre>lake update
+lake exe cache get
+lake build
+python3 tools/check.py
+for file in *Demo.lean; do lake env lean "$file" || exit 1; done
+python3 tools/replay.py</pre>
+<p><strong>Run the examples.</strong> Demo.lean checks the two-channel optimum, the INT8 reversal, a walk on duplicate rows, the ellipsoid gap and the number of leaves in an enumeration. HardnessDemo and CutDemo execute the reductions. BitCostDemo checks all 4-bit natural operand pairs and 24 operations. StructuredDemo runs the generator and planner without Python. ReplayDemo compares certificate orders. ExecBoxDemo, PostDemo and ExecutionDemo exercise the trace proofs. JacobiDemo checks the stopping rule, a tied spectrum and a stalled example. Notebook sections 7, 11 and 12 call Lean from a built project.</p>
+<p>Open the notebook in Jupyter with SymPy installed. Its inputs are small enough for enumeration. The notebook includes symbolic derivations and finite experiments. The interactive controls illustrate small examples. They do not reproduce the training or hardware experiments. The source PDF buttons open embedded copies at the relevant page in browsers with a PDF viewer.</p>
+<p>To inspect a theorem in VS Code, open the project with the Lean extension, then open the indicated file. Use <code>#check</code> for the signature and <code>#print</code> for the proof term. All source files are also available in the declaration view.</p>
+</div></details>
+<noscript><p>Open this file in a browser with JavaScript enabled to use its local proof index and embedded sources. The archive also contains coverage.json and the Lean modules.</p></noscript>
+</main>
+<footer>Piyush Sao, Narasinga Miniskar, Pedro Valero-Lara, Keita Teranishi and Sudip Seal · Four supplied manuscripts, 125 PDF pages.<br>All calculations and source views run locally. <a href="./">FORSEE project overview</a> · <a href="https://github.com/piyush314/forsee" rel="noopener">GitHub repository</a> · <a href="https://piyushsao.org/">piyushsao.org</a></footer>
+</div>
+<dialog id="sourceView"><div class="modalbar"><b id="sname"></b><select id="which" aria-label="Select a declaration"></select><a id="saveSource" class="button">.lean ↓</a><button class="close" aria-label="Close source" onclick="document.getElementById('sourceView').close()">×</button></div><div class="source" id="code" tabindex="0"></div></dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent);
+const names={full:'Proved',partial:'Partial',exception:'Counterexample',definition:'Definition',open:'Gap',question:'Author question'};
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const blob=(data,type)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type}));
+$('notebook').href=blob(D.book,'application/x-ipynb+json');
+let current=0,view=0,P,ds,catalog,sel,srcURL;
+const pdfs={};
+const page=(n,label)=>'<a class="ref" href="'+pdfs[current]+'#page='+n+'" target="_blank" rel="noopener">'+(label||'PDF p. '+n)+' ↗</a>';
+function entry(key){return catalog.find(d=>d.local===key||d.full.endsWith('.'+key))}
+function chip(key){const d=entry(key);return '<button class="chip" data-source="'+esc(d.full)+'" title="'+esc(d.module+'.lean · line '+d.line)+'">'+esc(key)+'</button>'}
+function trail(keys){return '<div class="trail">'+keys.map(chip).join('')+'</div>'}
+function linksFor(r,query){
+ if(!r.decls.length)return '';
+ if(r.decls.length<=7)return trail(r.decls);
+ const hits=query?r.decls.filter(n=>n.toLowerCase().includes(query)):[];
+ const main=[...new Set([...hits,...r.newDecls.slice(-3),r.decls[0],...r.decls.slice(-2)])];
+ const rest=r.decls.filter(n=>!main.includes(n));
+ return trail(main)+(rest.length?'<details class="morelinks"><summary>Show '+rest.length+' supporting declarations</summary>'+trail(rest)+'</details>':'');
+}
+function openClaim(i,j){
+ selectPaper(i);$('filter').value='revised';$('query').value=D.papers[i].claims[j].id;list();
+ $('release').open=false;$('indexTitle').scrollIntoView({block:'start'})
+}
+$('gaps').innerHTML=D.papers.map((p,i)=>{
+ const items=p.claims.map((r,j)=>r.changed?'<li><button onclick="openClaim('+i+','+j+')">'+esc(r.id)+' · '+esc(r.title)+'</button></li>':'').join('');
+ return items?'<section><b>'+esc(p.short)+'</b><ul>'+items+'</ul></section>':''
+}).join('');
+function proof4(k){selectPaper(3);src(entry(k).full)}
+function jac5(k){selectPaper(0);src(entry(k).full)}
+function showBoundary(){
+ const marked=$('boundary').value==='1';
+ $('layout5').innerHTML='<code>1110110'+(marked?'10':'')+'</code><code>'+(marked?'0':'100')+'</code><b>'+(marked?'Empty list · yes':'One false bit · no')+'</b>';
+}
+function showBill(){
+ const [leaves,calls,bill]=[[1,53,153841],[2,134,358632],[1,67,201394]][+$('whichrun').value];
+ $('bill5').innerHTML='<b>'+bill.toLocaleString('en-US')+' Boolean gates</b><br>'+calls+' scalar calls · '+leaves+(leaves===1?' leaf':' leaves')+' · 14-bit peak';
+ $('fill5').style.width=100*bill/358632+'%';
+}
+function showTolerance(){
+ const n=+$('tol5').value,x=10n**BigInt(n),d=z=>z.toString(2).length;
+ const b=d(32n*2n*38n*x),f=4*d(8n*x*x);
+ $('err5').innerHTML='10<sup>−'+n+'</sup>';
+ $('planes5').innerHTML='<b>'+b+' bisections</b> · '+f+' plane cap<br>Squared residual target ≤ 10<sup>−'+2*n+'</sup>';
+}
+$('tol5').oninput=showTolerance;showTolerance();
+$('whichrun').onchange=showBill;showBill();
+$('boundary').onchange=showBoundary;showBoundary();
+function clause4(){
+ const bits=Array.from($('litset').querySelectorAll('input'),x=>Number(x.checked));
+ const values=[0,...bits.map(x=>1-x)];
+ const h=bits.reduce((a,b)=>a+b,0),need=4-h;
+ const edges=[[1,4],[2,5],[3,6],[7,8],[4,5],[4,7],[5,7],[0,6],[0,8],[6,8]];
+ let best=0;
+ for(let i=0;i<32;i++){
+   const color=values.concat(Array.from({length:5},(_,k)=>(i>>k)&1));
+   best=Math.max(best,edges.reduce((sum,[a,b])=>sum+(color[a]!==color[b]),0));
+ }
+ $('clauseResult').innerHTML='<b>'+(h?'Satisfied':'Unsatisfied')+'</b> · '+h+' true<br>PARTITION &nbsp; '+(need>3?'4 needed, only 3 available':h+' + '+['','1','2','1 + 2'][need]+' = 4')+'<br>MAX-CUT &nbsp; '+best+' of 8 required crossings';
+}
+function price4(){
+ const w=+$('gateWidth').value,f=x=>x.toLocaleString('en-US');
+ const m=w*(14*w+5),d=w*(11*(w+1)+1),g=2*w*(d+15*w);
+ $('gateBits').textContent=w;
+ $('gateResult').innerHTML='Multiply &nbsp; '+f(m)+' &nbsp; · &nbsp; Divide &nbsp; '+f(d)+'<br>GCD &nbsp; '+f(g)+'<br><b>Common bound &nbsp; '+f(3140*w**3+10861*w*w+11836*w+4153)+'</b>';
+}
+$('litset').onchange=clause4;clause4();
+$('gateWidth').oninput=price4;price4();
+function src(full){
+ const d=catalog.find(x=>x.full===full), mod=d.module, lines=D.src[mod].split('\n');
+ let end=(D.decl.find(x=>x.module===mod && x.line>d.line)||{line:lines.length+1}).line; for(let j=d.line;j<end-1;j++){if(/^(?:\/[-]|section |variable |namespace |end |omit |open )/.test(lines[j])){end=j+1;break}} while(end>d.line+1&&!lines[end-2].trim())end--;
+ $('sname').textContent=mod+'.lean';
+ $('which').innerHTML=catalog.map(x=>'<option value="'+esc(x.full)+'">'+esc(x.full)+'</option>').join('');
+ $('which').value=full;
+ if(srcURL)URL.revokeObjectURL(srcURL);
+ srcURL=URL.createObjectURL(new Blob([D.src[mod]],{type:'text/plain'}));
+ $('saveSource').href=srcURL;$('saveSource').download=mod+'.lean';
+ $('code').innerHTML=lines.map((s,i)=>'<div class="'+(i+1===d.line?'start ':'')+(i+1>=d.line&&i+1<end?'focus ':'')+(/^\s*(--|\/-)/.test(s)?'cm':'')+'"><span class="ln">'+(i+1)+'</span>'+esc(s)+'</div>').join('');
+ if(!$('sourceView').open)$('sourceView').showModal();
+ const start=$('code').querySelector('.start'); $('code').scrollTo(0,Math.max(0,start.offsetTop-$('code').offsetTop-47))
+}
+$('which').onchange=e=>src(e.target.value);
+document.addEventListener('click',e=>{if(e.target.dataset.source)src(e.target.dataset.source)});
+$('how').onclick=()=>{$('setup').open=true;$('setup').scrollIntoView({block:'start'})};
+const intros=[
+['For a fixed pair of factors, quantization error in one operand is amplified by the other. At each output entry, expand the perturbed dot product. Centering and diagonal covariances remove the mixed terms.','E‖ΔC‖²<sub>F</sub> = ∑<sub>i,j,k</sub> (vᴬᵢₖ Bₖⱼ² + vᴮₖⱼ Aᵢₖ² + vᴬᵢₖ vᴮₖⱼ)','The last term accounts for simultaneous errors. Holding the sum of bit widths fixed makes it constant in the high-rate model. The two remaining terms balance at the optimum. Deterministic round-to-nearest can reverse a dither ranking.',['dot_error','unclipped','bounded_dither_law','best_split','water_filling','theorem_B1','proposalsAt','solve_tolerance_spec','tuned_planner']],
+['Range-based noise couples the largest coordinates to the energies of the opposite factors. A squared peak is at least the mean square. Applying this fact on both sides leaves a product of Frobenius energies.','E<sub>lead</sub> ≥ (c<sub>A</sub> + c<sub>B</sub>) ‖AB‖<sub>∗</sub>² / K','A thin SVD witness and trace Cauchy–Schwarz bound the product of energies below by the squared nuclear norm. Balancing reduces the energy loss. A flat transform reduces the coordinate loss. An invertible path handles singular factors by a limit.',['svd_energy_bound','nuclear_floors','balance_infimum','hadamard_glb']],
+['Each internal node contributes its exact partial sum squared. With leaf membership matrix D, multiplying DᵀD counts shared ancestors. Taking the second moment separates the contributions of input variance and mean.','K<sub>T</sub> = DᵀD  ·  E ∑ᵥ qᵥ² = τ²Λ₁ + μ²Λ₂','Λ₁ adds the leaf depths. Λ₂ adds the squared subtree sizes. With unit variance, changing the mean reveals when coherent partial sums dominate. The recurrence for rounding errors needs a separate local moment law.',['kernel_cost','conditional_gemm','blocked_exponents','huffman_entropy']],
+['Each normalized choice lies in [0,1]. Moving along a null direction preserves the relaxed product until a coordinate reaches an endpoint. Repeating leaves at most rank(V) fractional entries.','ℒ(χ) ≤ OPT<sub>dyn</sub> + r R² / 4','The conditional expectation of loss includes a term xᵢ(1−xᵢ)‖vᵢ‖² for each remaining choice. Choosing the better endpoint never increases this potential. Here R bounds the row norms. A rational ellipsoid solve with tolerance η adds at most η to the bound. Heavy-row enumeration trades more work for a smaller additive term.',['reduce','complete','dynamic_optimal','draw_bounds','boxSolve_spec','run_three_gates','run_heavy_gates','machine_iff_stream']]
+];
+const labs=[
+['Split a 12-bit budget','Coefficient ratio Pᴬ / Pᴮ',-8,8,4,1,'The continuous A width is 6 + ¼ log₂(Pᴬ/Pᴮ). Compare integer widths with at least two bits per side. Bars report only the two leading terms.'],
+['Balance a diagonal product','First diagonal scale',0,4,2,.1,'Use D = diag(4, 3, 2, 1), X = DT and Y = T⁻¹D. The flat pair applies a normalized Hadamard transform after scaling. Ratios are relative to the leading floor.'],
+['Compare eight-leaf trees','Input mean μ',0,3,0,.05,'Set τ² = 1. The displayed costs are expectations of the partial-sum statistic. They do not assume a particular hardware rounding rule.'],
+['Round four identical rows','Fractional target θ',0,1,.35,.01,'Each row is 1. The relaxed target is 4θ. The coordinated choice uses the nearest integer sum. Rounding each row separately can overshoot by two.']
+];
+const fmt=(x,n=3)=>Number(x.toFixed(n)).toString();
+function stats(pairs){return '<div class="statrow">'+pairs.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'}
+function bars(pairs){let scale=Math.max(...pairs.map(a=>a[1]),.00000001);return '<div>'+pairs.map(([k,x],i)=>'<div class="bar"><div class="line"><span>'+k+'</span><span class="mono">'+fmt(x,5)+'</span></div><div class="track"><i class="fill '+(i%2?'b':'')+'" style="width:'+100*x/scale+'%"></i></div></div>').join('')+'</div>'}
+function calc(){
+ let x=Number($('slider').value),display=fmt(x),out='',chart='';
+ if(current===0){
+   const a=2**x, z=6+x/4, j=Math.floor(z+.5), tie=z%1===.5;
+   display=x<0?'1 / '+2**(-x):a;
+   out=stats([['Continuous A width',fmt(z)],['Integer widths',tie?(j-1)+' + '+(13-j)+' or '+j+' + '+(12-j):j+' + '+(12-j)]]);
+   chart=bars([['A contribution',a*4**(-j)],['B contribution',4**(j-12)]]);
+ }else if(current===1){
+   const z=2**x,f=(16*z*z+14)*(16/(z*z)+14)/900;
+   display=fmt(z)+'×';
+   out=stats([['Energy loss',fmt(f)+'×'],['Floor', '1×']]);
+   chart=bars([['Axis-aligned',4*f],['After flattening',f]]);
+ }else if(current===2){
+   const q=x*x;
+   out=stats([['Balanced Λ₁, Λ₂','24, 112'],['Chain Λ₁, Λ₂','35, 203']]);
+   chart=bars([['Balanced',24+112*q],['Sequential',35+203*q]]);
+ }else{
+   const coordinated=Math.round(4*x),independent=4*Math.round(x);
+   out=stats([['Chosen sum',coordinated],['Loss bound','0.25']]);
+   chart=bars([['Coordinated loss',(coordinated-4*x)**2],['Independent RTN loss',(independent-4*x)**2]]);
+ }
+ $('value').textContent=display;$('slider').setAttribute('aria-valuetext',display);$('out').innerHTML=out;$('bars').innerHTML=chart
+}
+function selectPaper(i,setHash=true){
+ current=i; P=D.papers[i];ds=D.decl.filter(d=>P.modules.includes(d.module));catalog=ds.concat(D.decl.filter(d=>P.related?.[d.module]?.includes(d.local)));view=0;
+ if(!pdfs[i])pdfs[i]=blob(D.pdf[i],'application/pdf');
+ if(setHash)history.replaceState(null,'','#'+P.key);
+ $('papers').innerHTML=D.papers.map((p,j)=>'<button aria-pressed="'+(i===j)+'" onclick="selectPaper('+j+')"><span>0'+(j+1)+'</span>'+p.short+'</button>').join('');
+ const [para,formula,second,keys]=intros[i], [title,label,min,max,start,step,help]=labs[i];
+ const n=ds.filter(d=>['theorem','lemma'].includes(d.kind)).length;
+ $('chapter').innerHTML='<div class="paperhead"><div><div class="eyebrow">Paper 0'+(i+1)+' / '+P.pages+' pages · '+n+' Lean theorems</div><h2>'+esc(P.title)+'</h2></div><a class="button" href="'+pdfs[i]+'" target="_blank" rel="noopener">Source PDF ↗</a></div>'+
+ '<div class="duo"><div class="explain"><p>'+para+'</p><div class="equation">'+formula+'</div><p>'+second+'</p>'+trail(keys)+'</div>'+
+ '<div class="lab"><div class="eyebrow">Interactive example</div><h3>'+title+'</h3><div><div class="line"><label for="slider">'+label+'</label><output for="slider" id="value"></output></div><input type="range" id="slider" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"></div><div id="out" aria-live="polite"></div><div id="bars"></div><small>'+help+'</small></div></div>'+
+ (i===2?'<div class="note"><b>Proposition 4.4 needs a qualification.</b> Retaining two leaves of weights (1, 0) gives cost 1 with zero entropy. The claimed strict upper bound would require 1 &lt; 1. <button data-source="'+entry('zero_weight_obstruction').full+'">Inspect the counterexample</button></div>':'');
+ $('slider').oninput=calc;calc();
+ $('filter').innerHTML='<option value="">All statuses</option><option value="revised">Revised in v5</option>'+Object.keys(names).filter(s=>P.claims.some(r=>r.status===s)).map(s=>'<option value="'+s+'">'+names[s]+'</option>').join('');
+ switchView(0);
+}
+function switchView(i){
+ view=i;$('query').value='';$('filter').value='';$('filter').hidden=i!==0;
+ $('views').innerHTML=['Results','Equations','Lean source'].map((n,k)=>'<button aria-pressed="'+(k===i)+'" onclick="switchView('+k+')">'+n+'</button>').join('');
+ $('indexTitle').textContent=['Proof guide','Equation index','Declaration index'][i];
+ $('query').placeholder=['Search this paper by result, name or topic','Search by equation number or topic','Search declarations, modules or types'][i];
+ $('statuskey').innerHTML=i===0?Object.keys(names).map(s=>{let n=P.claims.filter(r=>r.status===s).length;return n?'<button class="badge '+s+'" onclick="toggleStatus(\''+s+'\')">'+n+' '+names[s].toLowerCase()+(n!==1&&['open','question','definition','exception'].includes(s)?'s':'')+'</button>':''}).join(''):(i===1?'<small>Open any numbered display at its PDF page. This index includes definitions and unproved formulas.</small>':'<small>Select a declaration to inspect the entire module at its definition.</small>');
+ list()
+}
+function toggleStatus(s){$('filter').value=$('filter').value===s?'':s;list()}
+function list(){
+ const query=$('query').value.trim().toLowerCase(), status=$('filter').value;
+ let rows=[],howmany;
+ if(view===0){
+  howmany=P.claims.length;
+  rows=P.claims.filter(r=>(!status||status===r.status||(status==='revised'&&r.changed))&&[r.title,r.id,r.scope,...r.decls].join(' ').toLowerCase().includes(query)).map(r=>'<article class="row"><div><span class="tag">'+esc(r.id)+'</span>'+page(r.page)+'<span class="badge '+r.status+'">'+names[r.status]+'</span>'+(r.changed?'<span class="revision">'+(r.previous!==r.status?names[r.previous]+' → '+names[r.status]:'Revised in v5')+'</span>':'')+'</div><div><h4>'+esc(r.title)+'</h4><p>'+esc(r.scope)+'</p>'+linksFor(r,query)+'</div></article>')
+ }else if(view===1){
+  howmany=P.equations.length;
+  rows=P.equations.filter(e=>/^\(?\d+\)?$/.test(query)?String(e.number)===query.replace(/\D/g,''):('('+e.number+') '+e.title).toLowerCase().includes(query)).map(e=>page(e.page,'<span class="mono">('+e.number+')</span>'+esc(e.title)+'<small>p. '+e.page+'</small>'))
+ }else{
+  howmany=ds.length;
+  rows=ds.filter(d=>(d.kind+' '+d.full+' '+d.module).toLowerCase().includes(query)).map(d=>'<button class="decl" data-source="'+esc(d.full)+'"><span class="badge">'+d.kind+'</span><code>'+esc(d.full)+'</code><small>'+d.module+'.lean · '+d.line+'</small></button>')
+ }
+ $('count').textContent=rows.length+' of '+howmany;
+ $('listing').className=view===1?'eqs':'';
+ $('listing').innerHTML=rows.join('')||'<p class="empty">No matches in this paper. <button onclick="switchView(view)">Clear filters</button></p>'
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.decl');if(b&&b!==e.target)src(b.dataset.source)});
+$('query').oninput=list;$('filter').onchange=list;
+$('summarytable').innerHTML='<table><thead><tr><th>Paper</th>'+Object.values(names).map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+D.papers.concat([{short:'Total',claims:D.papers.flatMap(p=>p.claims)}]).map(p=>'<tr><th>'+p.short+'</th>'+Object.keys(names).map(s=>'<td>'+p.claims.filter(r=>r.status===s).length+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+for (const p of D.papers){
+ const keys=new Set(p.modules);
+ const extras=p.related||{};
+ for(const r of p.claims)for(const k of r.decls){
+  if(!D.decl.some(d=>(keys.has(d.module)||extras[d.module]?.includes(d.local))&&(d.local===k||d.full.endsWith('.'+k))))throw Error(k)
+ }
+}
+selectPaper(Math.max(0,D.papers.findIndex(p=>p.key===location.hash.slice(1))),false);
+</script></body></html>
